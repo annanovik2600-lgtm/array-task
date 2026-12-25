@@ -1,6 +1,7 @@
+package com.example.arraytask.entity;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
-import com.example.arraytask.entity.IntArray;
 import org.junit.jupiter.api.Test;
 
 public class IntArrayTest {

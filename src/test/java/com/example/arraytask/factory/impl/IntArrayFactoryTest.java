@@ -1,3 +1,4 @@
+package com.example.arraytask.factory.impl;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -5,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.example.arraytask.entity.IntArray;
 import com.example.arraytask.exception.ArrayException;
 import com.example.arraytask.factory.ArrayFactory;
-import com.example.arraytask.factory.impl.IntArrayFactory;
 import org.junit.jupiter.api.Test;
 
 public class IntArrayFactoryTest {

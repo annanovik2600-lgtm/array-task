@@ -1,10 +1,11 @@
+package com.example.arraytask.service.impl;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.example.arraytask.entity.IntArray;
 import com.example.arraytask.service.ArrayCalculationService;
 import java.util.Optional;
 
-import com.example.arraytask.service.impl.ArrayCalculationServiceImpl;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

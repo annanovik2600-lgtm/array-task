@@ -1,0 +1,20 @@
+package com.example.arraytask.service.impl;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+
+import com.example.arraytask.entity.IntArray;
+import com.example.arraytask.service.ArraySortService;
+import org.junit.jupiter.api.Test;
+
+class BubbleSortServiceImplTest {
+
+    @Test
+    void sortPutsNumbersInAscendingOrder() {
+        ArraySortService service = new BubbleSortServiceImpl();
+        IntArray array = new IntArray(new int[] {5, 2, 8, 1});
+
+        IntArray actual = service.sort(array);
+
+        assertArrayEquals(new int[] {1, 2, 5, 8}, actual.getNumbers());
+    }
+}
