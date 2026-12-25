@@ -6,16 +6,42 @@ import java.util.Optional;
 
 import com.example.arraytask.service.impl.ArrayCalculationServiceImpl;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class ArrayCalculationServiceImplTest {
+
+class ArrayCalculationServiceImplTest {
+    private static final int[] NUMBERS = {5, 2, 8};
+
+    private final ArrayCalculationService service = new ArrayCalculationServiceImpl();
 
     @Test
     void findMinReturnsSmallestNumber() {
-        ArrayCalculationService service = new ArrayCalculationServiceImpl();
-        IntArray array = new IntArray(new int[] {1,2,3});
+        Optional<Integer> actual = service.findMin(new IntArray(NUMBERS));
+        assertEquals(2, actual.get());
+    }
 
-        Optional<Integer> actual = service.findMin(array);
+    @Test
+    void findMaxReturnsLargestNumber() {
+        Optional<Integer> actual = service.findMax(new IntArray(NUMBERS));
+        assertEquals(8, actual.get());
+    }
 
-        assertEquals(Optional.of(2), actual);
+    @Test
+    void findSumReturnsTotal() {
+        Optional<Integer> actual = service.findSum(new IntArray(NUMBERS));
+        assertEquals(15, actual.get());
+    }
+
+    @Test
+    void findAverageReturnsMean() {
+        Optional<Double> actual = service.findAverage(new IntArray(NUMBERS));
+        double average = actual.get();
+        assertEquals(5.0, average, 0.001);
+    }
+
+    @Test
+    void findMinReturnsEmptyForEmptyArray() {
+        Optional<Integer> actual = service.findMin(new IntArray(new int[0]));
+        assertTrue(actual.isEmpty());
     }
 }
