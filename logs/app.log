@@ -1,0 +1,26 @@
+2026-12-26 20:13:31,533 INFO  com.example.arraytask.Main - Created: IntArray[1, 2, 3]
+2026-12-26 20:13:31,535 INFO  com.example.arraytask.Main - Min: Optional[1], max: Optional[3], sum: Optional[6], average: Optional[2.0]
+2026-12-26 20:13:31,535 INFO  com.example.arraytask.Main - Bubble sort: IntArray[1, 2, 3]
+2026-12-26 20:13:31,535 INFO  com.example.arraytask.Main - Insertion sort: IntArray[1, 2, 3]
+2026-12-26 20:13:31,535 WARN  com.example.arraytask.Main - Invalid line: 
+2026-12-26 20:13:31,535 WARN  com.example.arraytask.Main - Invalid line: 1, 2, x3, 6..5, 77
+2026-12-26 20:13:31,536 WARN  com.example.arraytask.Main - Invalid line: 11- 2 – 42-
+2026-12-26 20:13:31,536 INFO  com.example.arraytask.Main - Created: IntArray[3, 4, 7]
+2026-12-26 20:13:31,537 INFO  com.example.arraytask.Main - Min: Optional[3], max: Optional[7], sum: Optional[14], average: Optional[4.666666666666667]
+2026-12-26 20:13:31,537 INFO  com.example.arraytask.Main - Bubble sort: IntArray[3, 4, 7]
+2026-12-26 20:13:31,537 INFO  com.example.arraytask.Main - Insertion sort: IntArray[3, 4, 7]
+2026-12-26 20:15:02,759 INFO  com.example.arraytask.Main - Created: IntArray[1, 2, 3]
+2026-12-26 20:15:02,761 INFO  com.example.arraytask.Main - Min: Optional[1], max: Optional[3], sum: Optional[6], average: Optional[2.0]
+2026-12-26 20:15:02,762 INFO  com.example.arraytask.Main - Bubble sort: IntArray[1, 2, 3]
+2026-12-26 20:15:02,762 INFO  com.example.arraytask.Main - Insertion sort: IntArray[1, 2, 3]
+2026-12-26 20:15:02,762 WARN  com.example.arraytask.Main - Invalid line: 
+2026-12-26 20:15:02,762 WARN  com.example.arraytask.Main - Invalid line: 1, 2, x3, 6..5, 77
+2026-12-26 20:15:02,762 WARN  com.example.arraytask.Main - Invalid line: 11- 2 – 42-
+2026-12-26 20:15:02,763 INFO  com.example.arraytask.Main - Created: IntArray[3, 4, 7]
+2026-12-26 20:15:02,763 INFO  com.example.arraytask.Main - Min: Optional[3], max: Optional[7], sum: Optional[14], average: Optional[4.666666666666667]
+2026-12-26 20:15:02,763 INFO  com.example.arraytask.Main - Bubble sort: IntArray[3, 4, 7]
+2026-12-26 20:15:02,763 INFO  com.example.arraytask.Main - Insertion sort: IntArray[3, 4, 7]
+2026-12-26 20:15:02,764 INFO  com.example.arraytask.Main - Created: IntArray[9, 1, 5]
+2026-12-26 20:15:02,764 INFO  com.example.arraytask.Main - Min: Optional[1], max: Optional[9], sum: Optional[15], average: Optional[5.0]
+2026-12-26 20:15:02,764 INFO  com.example.arraytask.Main - Bubble sort: IntArray[1, 1, 5]
+2026-12-26 20:15:02,764 INFO  com.example.arraytask.Main - Insertion sort: IntArray[1, 5, 9]
