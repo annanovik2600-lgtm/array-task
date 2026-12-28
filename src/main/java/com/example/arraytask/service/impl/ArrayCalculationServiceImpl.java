@@ -70,6 +70,4 @@ public class ArrayCalculationServiceImpl implements ArrayCalculationService {
         double average = (double) sum.get() / numbers.length;
         return Optional.of(average);
     }
-
-
 }

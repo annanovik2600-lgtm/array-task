@@ -9,7 +9,7 @@ public class IntArrayFactory implements ArrayFactory{
     @Override
     public IntArray createArray(int[] numbers) throws ArrayException {
         if (numbers == null) {
-            throw new ArrayException("Numbers are null");
+            throw new ArrayException("Array is null");
         }
         return new IntArray(numbers);
     }
