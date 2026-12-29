@@ -11,7 +11,7 @@ class BubbleSortServiceImplTest {
     @Test
     void sortPutsNumbersInAscendingOrder() {
         ArraySortService service = new BubbleSortServiceImpl();
-        IntArray array = new IntArray(new int[] {5, 2, 8, 1});
+        IntArray array = new IntArray(1, "test", new int[] {5, 2, 8, 1});
 
         IntArray actual = service.sort(array);
 

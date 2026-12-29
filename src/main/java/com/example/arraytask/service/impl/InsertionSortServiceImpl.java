@@ -16,7 +16,7 @@ public class InsertionSortServiceImpl implements ArraySortService {
             }
             numbers[j + 1] = current;
         }
-        return new IntArray(numbers);
+        return new IntArray(array.getId(), array.getName(), numbers);
     }
 
 }

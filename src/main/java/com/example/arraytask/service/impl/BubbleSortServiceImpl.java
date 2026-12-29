@@ -17,6 +17,6 @@ public class BubbleSortServiceImpl implements ArraySortService {
                 }
             }
         }
-        return new IntArray(numbers);
+        return new IntArray(array.getId(), array.getName(), numbers);
     }
 }

@@ -17,32 +17,32 @@ class ArrayCalculationServiceImplTest {
 
     @Test
     void findMinReturnsSmallestNumber() {
-        Optional<Integer> actual = service.findMin(new IntArray(NUMBERS));
+        Optional<Integer> actual = service.findMin(new IntArray(1, "test", NUMBERS));
         assertEquals(2, actual.get());
     }
 
     @Test
     void findMaxReturnsLargestNumber() {
-        Optional<Integer> actual = service.findMax(new IntArray(NUMBERS));
+        Optional<Integer> actual = service.findMax(new IntArray(1, "test", NUMBERS));
         assertEquals(8, actual.get());
     }
 
     @Test
     void findSumReturnsTotal() {
-        Optional<Integer> actual = service.findSum(new IntArray(NUMBERS));
+        Optional<Integer> actual = service.findSum(new IntArray(1, "test", NUMBERS));
         assertEquals(15, actual.get());
     }
 
     @Test
     void findAverageReturnsMean() {
-        Optional<Double> actual = service.findAverage(new IntArray(NUMBERS));
+        Optional<Double> actual = service.findAverage(new IntArray(1, "test", NUMBERS));
         double average = actual.get();
         assertEquals(5.0, average, 0.001);
     }
 
     @Test
     void findMinReturnsEmptyForEmptyArray() {
-        Optional<Integer> actual = service.findMin(new IntArray(new int[0]));
+        Optional<Integer> actual = service.findMin(new IntArray(1, "test", new int[0]));
         assertTrue(actual.isEmpty());
     }
 }
