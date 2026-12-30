@@ -2,6 +2,8 @@ package com.example.arraytask.repository.impl;
 
 import com.example.arraytask.entity.IntArray;
 import com.example.arraytask.repository.ArrayRepository;
+import com.example.arraytask.specification.ArraySpecification;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -39,5 +41,16 @@ public class ArrayRepositoryImpl implements ArrayRepository {
     @Override
     public List<IntArray> findAll() {
         return new ArrayList<>(arrays);
+    }
+
+    @Override
+    public List<IntArray> query(ArraySpecification specification){
+        List<IntArray> result = new ArrayList<>();
+        for (IntArray array : arrays) {
+            if (specification.isSatisfiedBy(array)) {
+                result.add(array);
+            }
+        }
+        return result;
     }
 }

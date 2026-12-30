@@ -6,6 +6,7 @@ import com.example.arraytask.exception.ArrayException;
 import com.example.arraytask.reader.ArrayFileReader;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 public class ArrayFileReaderImplTest {
     @Test
@@ -14,7 +15,9 @@ public class ArrayFileReaderImplTest {
 
         List<String> actual = reader.readLines("data/reader-test.txt");
 
-        assertEquals(2, actual.size());
-        assertEquals("1 2 3", actual.get(0));
+        assertAll(
+                () -> assertEquals(2, actual.size()),
+                () -> assertEquals("1 2 3", actual.get(0))
+        );
     }
 }
