@@ -3,6 +3,7 @@ package com.example.arraytask.repository.impl;
 import com.example.arraytask.entity.IntArray;
 import com.example.arraytask.repository.ArrayRepository;
 import com.example.arraytask.specification.ArraySpecification;
+import com.example.arraytask.specification.impl.IdSpecification;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -13,35 +14,28 @@ public class ArrayRepositoryImpl implements ArrayRepository {
     private final List<IntArray> arrays = new ArrayList<>();
 
     @Override
-    public void add(IntArray array){
-        arrays.add(array);
+    public boolean add(IntArray array){
+        if (array == null){
+            return false;
+        }
+        IdSpecification sameId = new IdSpecification(array.getId());
+        List<IntArray> found = query(sameId);
+        if(!found.isEmpty()){
+            return false;
+        }
+        return arrays.add(array);
     }
 
     @Override
-    public void removeById(long id){
+    public boolean  removeById(long id){
         for(int i = 0; i < arrays.size(); i++){
             IntArray array = arrays.get(i);
             if (array.getId() == id){
                 arrays.remove(i);
-                return;
+                return true;
             }
         }
-    }
-
-    @Override
-    public Optional<IntArray> findById(long id){
-        for (IntArray array : arrays){
-            if(array.getId() == id){
-                return Optional.of(array);
-            }
-
-        }
-        return Optional.empty();
-    }
-
-    @Override
-    public List<IntArray> findAll() {
-        return new ArrayList<>(arrays);
+        return false;
     }
 
     @Override
@@ -53,6 +47,13 @@ public class ArrayRepositoryImpl implements ArrayRepository {
             }
         }
         return result;
+    }
+
+    @Override
+    public List<IntArray> queryByStream(ArraySpecification specification) {
+        return arrays.stream()
+                .filter(array -> specification.isSatisfiedBy(array))
+                .toList();
     }
 
     @Override

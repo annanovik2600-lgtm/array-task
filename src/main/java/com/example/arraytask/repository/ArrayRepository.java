@@ -7,15 +7,13 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ArrayRepository {
-    void add(IntArray array);
+    boolean add(IntArray array);
 
-    void removeById(long id);
-
-    Optional<IntArray> findById(long id);
-
-    List<IntArray> findAll ();
+    boolean removeById(long id);
 
     List<IntArray> query(ArraySpecification specification);
+
+    List<IntArray> queryByStream(ArraySpecification specification);
 
     List<IntArray> sort(Comparator<IntArray> comparator);
 

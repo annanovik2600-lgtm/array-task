@@ -1,26 +1,38 @@
 package com.example.arraytask.repository.impl;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.example.arraytask.comparator.CountComparator;
 import com.example.arraytask.entity.IntArray;
 import com.example.arraytask.repository.ArrayRepository;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import com.example.arraytask.specification.impl.SumGreaterSpecification;
+import com.example.arraytask.specification.impl.IdSpecification;
 import com.example.arraytask.specification.impl.NameSpecification;
-import com.example.arraytask.comparator.CountComparator;
+import com.example.arraytask.specification.impl.SumGreaterSpecification;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.assertAll;
+import org.junit.jupiter.api.Test;
 
-public class ArrayRepositoryImplTest {
+class ArrayRepositoryImplTest {
 
     @Test
-    void removeByIdDeletesArray() {
+    void removeByIdReturnsTrueForExistingId() {
         ArrayRepository repository = new ArrayRepositoryImpl();
         repository.add(new IntArray(1, "test", new int[] {1, 2}));
 
-        repository.removeById(1);
-        assertTrue(repository.findById(1).isEmpty());
+        boolean actual = repository.removeById(1);
+
+        assertTrue(actual);
+    }
+
+    @Test
+    void removeByIdReturnsFalseForUnknownId() {
+        ArrayRepository repository = new ArrayRepositoryImpl();
+
+        boolean actual = repository.removeById(5);
+
+        assertFalse(actual);
     }
 
     @Test
@@ -55,7 +67,17 @@ public class ArrayRepositoryImplTest {
                     assertEquals("second", found.getName());
                 }
         );
+    }
 
+    @Test
+    void queryByStreamFindsById() {
+        ArrayRepository repository = new ArrayRepositoryImpl();
+        IntArray array = new IntArray(1, "test", new int[] {1, 2});
+        repository.add(array);
+
+        List<IntArray> actual = repository.queryByStream(new IdSpecification(1));
+
+        assertEquals(List.of(array), actual);
     }
 
     @Test
@@ -68,6 +90,5 @@ public class ArrayRepositoryImplTest {
 
         IntArray found = actual.get(0);
         assertEquals(2, found.getId());
-
     }
 }
